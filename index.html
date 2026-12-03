@@ -1346,7 +1346,7 @@
             <form class="answer-form">
               <label class="question" for="answer">${d.pregunta}</label>
               <textarea class="answer" id="answer" placeholder="Escribe aquí tu contestación…"></textarea>
-              <button type="submit" class="submit-btn">Someter</button>
+              <button type="button" class="submit-btn" data-action="submit">Someter</button>
             </form>
 
             <div class="results" hidden>
@@ -1471,11 +1471,10 @@
       return `<img src="${AVATARES[Math.floor(Math.random() * AVATARES.length)]}" alt="">`;
     }
 
-    /* Someter: la respuesta no se guarda. Se muestran 3 contestaciones de otros. */
-
-    sectionEl.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const form = e.target;
+    /* Someter: la respuesta no se guarda. Se muestran 3 contestaciones de otros.
+       Se usa un click normal (no el "submit" del formulario) porque Streamlit
+       muestra la página en un iframe que bloquea el envío de formularios. */
+    function submitAnswer(form) {
       const answer = form.querySelector(".answer");
       if (!answer.value.trim()) {
         answer.classList.remove("is-empty");
@@ -1496,7 +1495,10 @@
         </label></li>`).join("");
       form.hidden = true;
       results.hidden = false;
-    });
+    }
+
+    // Por si acaso: nunca dejar que el formulario intente enviarse
+    sectionEl.addEventListener("submit", (e) => e.preventDefault());
 
     /* Después de voltear, la parte de atrás vuelve a mostrar la pregunta */
     function resetBack() {
@@ -1539,6 +1541,7 @@
 
       if (action === "flip") flipCard();
       if (action === "share") copyLink(el);
+      if (action === "submit") submitAnswer(el.closest("form"));
       if (action === "prep") {
         const panel = sectionEl.querySelector(".prep-panel");
         const open = panel.classList.toggle("is-open");

@@ -8,6 +8,8 @@ carpeta assets/, así que antes de mostrarlo cada ruta "assets/..."
 se reemplaza por la imagen o fuente incrustada (data URI).
 """
 import base64
+import json
+import re
 import mimetypes
 from pathlib import Path
 
@@ -82,4 +84,15 @@ def build_page(version: float) -> str:
 
 # La fecha de modificación hace que el caché se renueve al editar archivos.
 version = max(p.stat().st_mtime for p in [ROOT / "index.html", *ASSETS.iterdir()])
-components.html(build_page(version), height=900, scrolling=False)
+page = build_page(version)
+
+# Enlaces compartidos: ?derecho=educacion abre esa sección.
+derecho = st.query_params.get("derecho", "")
+if re.fullmatch(r"[a-z]{1,30}", derecho or ""):
+    page = page.replace(
+        "const START_DERECHO = null;",
+        f"const START_DERECHO = {json.dumps(derecho)};",
+        1,
+    )
+
+components.html(page, height=900, scrolling=False)
