@@ -440,11 +440,13 @@
 
     /* El texto rodea la forma de la imagen (no solo su rectángulo) */
     .story {
-      display: flow-root;
+      display: flex;
+      align-items: center;
+      gap: calc(12 * var(--px));
     }
 
     .story img {
-      float: left;
+      flex: 0 0 calc(122 * var(--px));
       width: calc(122 * var(--px));
       margin: 0 calc(10 * var(--px)) calc(4 * var(--px)) 0;
       shape-outside: var(--shape);
