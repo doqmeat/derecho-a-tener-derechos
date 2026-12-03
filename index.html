@@ -437,11 +437,6 @@
       pointer-events: none;
     }
 
-    .scenario {
-      margin: 0 0 calc(14 * var(--px)) calc(16 * var(--px));
-      font-weight: 400;
-      font-size: calc(16 * var(--px));
-    }
 
     .story {
       display: flex;
@@ -805,72 +800,11 @@
 
     const DERECHOS = [
       {
-        id: "politica",
-        titulo: "Derecho a la Participación Política",
-        color: "#f17466",
-        icono: "assets/Opinion-Politica-FINAL_1 1.png",
-        imagen: "assets/derecho_ politica.png",
-        escenario: 1,
-        texto: LOREM,
-        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
-        pdf: "",
-        video: ""
-      },
-      {
-        id: "dignidad",
-        titulo: "Derecho a la Dignidad",
-        color: "#eccdd0",
-        icono: "assets/Dignidad-FINAL_1 1.png",
-        imagen: "assets/derecho_ dignidad.png",
-        escenario: 2,
-        texto: LOREM,
-        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
-        pdf: "",
-        video: ""
-      },
-      {
-        id: "trabajo",
-        titulo: "Derecho al Trabajo",
-        color: "#27bab5",
-        icono: "assets/Trabajo-FINAL_1 1.png",
-        imagen: "assets/derecho_ trabajo.png",
-        escenario: 3,
-        texto: LOREM,
-        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
-        pdf: "",
-        video: ""
-      },
-      {
-        id: "informacion",
-        titulo: "Derecho a la Información",
-        color: "#f7e992",
-        icono: "assets/Informacion-FINAL_1 1.png",
-        imagen: "assets/derecho_ informacion.png",
-        escenario: 4,
-        texto: LOREM,
-        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
-        pdf: "",
-        video: ""
-      },
-      {
-        id: "justicia",
-        titulo: "Derecho al Acceso a la Justicia",
-        color: "#9bd7d3",
-        icono: "assets/Acceso-Justicia-FINAL_1 1.png",
-        imagen: "assets/derecho_ justicia.png",
-        escenario: 5,
-        texto: LOREM,
-        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
-        pdf: "",
-        video: ""
-      },
-      {
         id: "derechos",
         titulo: "Derecho a tener Derechos",
         color: "#cc5452",
         icono: "assets/background.png",
         imagen: "assets/derecho_ derechos.png",
-        escenario: 1,
         texto: "La universidad será un centro formativo donde tendras el derecho a la libertad de pensamiento. Todos los estudiantes sin excepción pueden reclamar sus derechos y exigir que sean protegidos.",
         puntos: ["Toda persona tiene derechos humanos sin importar su raza, sexo, condición social, estado migratorio, creencias, orientación sexual e identidad de género."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Derecho-FINAL.pdf",
@@ -882,7 +816,61 @@
         color: "#9ed29f",
         icono: "assets/Educacion-FINAL_1 2.png",
         imagen: "assets/DERECHO_ EDUCACION.png",
-        escenario: 7,
+        texto: "Todo el mundo merece tener una universidad accesible y barata como la Univertidad De Puerto Rico. A pesar de la gran herramienta que la universidad es para los estudiantes, son muchas las veces que se ha visto la decadencia de la educación al igual que los edificios que se han visto con hongo en los techos en las paredes. El derecho a la Educación también significa poder recibir una Educación digna.",
+        puntos: ["Toda persona tiene derecho a la educación.", "La educación debe ser gratuita.", "El acceso a los estudios superiores será igual para todos."],
+        pdf: "https://espaciosabiertos.org/wp-content/uploads/Educacion-FINAL.pdf",
+        video: "https://youtu.be/fMN7G4piQV0?si=DhVWoxhDssMz8-j1"
+      },
+      {
+        id: "informacion",
+        titulo: "Derecho a la Información",
+        color: "#f7e992",
+        icono: "assets/Informacion-FINAL_1 1.png",
+        imagen: "assets/derecho_ informacion.png",
+        texto: "Vas a trabajar en varias tareas y proyectos con profesores en tu vida como estudiante de la Universidad de Puerto Rico. Surgiran veces donde varios periodicos en línea y revistas donde solo puedes ver esos articulos si haz hecho algún pago ante estas organizaciones. Ádemas, se reconoze que todo estudiante tiene accesso a documentos historicos antiguos.",
+        puntos: ["Todas las personas tienen derecho a conocer la información pública que está en manos del Gobierno.", "Toda persona puede pedir acceso a un documento público."],
+        pdf: "https://espaciosabiertos.org/wp-content/uploads/Informacion-FINAL.pdf",
+        video: "https://youtu.be/1ZD-S44Y36E?si=v5KcIke0A9F9jvhe"
+      },
+      {
+        id: "politica",
+        titulo: "Derecho a la Participación Política",
+        color: "#f17466",
+        icono: "assets/Opinion-Politica-FINAL_1 1.png",
+        imagen: "assets/derecho_ politica.png",
+        texto: LOREM,
+        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
+        pdf: "",
+        video: ""
+      },
+      {
+        id: "justicia",
+        titulo: "Derecho al Acceso a la Justicia",
+        color: "#9bd7d3",
+        icono: "assets/Acceso-Justicia-FINAL_1 1.png",
+        imagen: "assets/derecho_ justicia.png",
+        texto: LOREM,
+        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
+        pdf: "",
+        video: ""
+      },
+      {
+        id: "trabajo",
+        titulo: "Derecho al Trabajo",
+        color: "#27bab5",
+        icono: "assets/Trabajo-FINAL_1 1.png",
+        imagen: "assets/derecho_ trabajo.png",
+        texto: LOREM,
+        puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
+        pdf: "",
+        video: ""
+      },
+      {
+        id: "dignidad",
+        titulo: "Derecho a la Dignidad",
+        color: "#eccdd0",
+        icono: "assets/Dignidad-FINAL_1 1.png",
+        imagen: "assets/derecho_ dignidad.png",
         texto: LOREM,
         puntos: ["Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor."],
         pdf: "",
@@ -1016,7 +1004,6 @@
         <div class="card-inner">
 
           <article class="face front">
-            <h3 class="scenario">Escenario #${d.escenario}</h3>
             <div class="story">
               <img src="${d.imagen}" alt="">
               <p>${d.texto}</p>
