@@ -438,15 +438,18 @@
     }
 
 
+    /* El texto rodea la forma de la imagen (no solo su rectángulo) */
     .story {
-      display: flex;
-      align-items: center;
-      gap: calc(12 * var(--px));
+      display: flow-root;
     }
 
     .story img {
-      flex: 0 0 calc(122 * var(--px));
+      float: left;
       width: calc(122 * var(--px));
+      margin: 0 calc(10 * var(--px)) calc(4 * var(--px)) 0;
+      shape-outside: var(--shape);
+      shape-image-threshold: 0.5;
+      shape-margin: calc(8 * var(--px));
     }
 
     .story p,
@@ -805,7 +808,7 @@
         color: "#cc5452",
         icono: "assets/background.png",
         imagen: "assets/derecho_ derechos.png",
-        texto: "La universidad será un centro formativo donde tendras el derecho a la libertad de pensamiento. Todos los estudiantes sin excepción pueden reclamar sus derechos y exigir que sean protegidos.",
+        texto: "La universidad será un centro formativo donde tendrás el derecho a la libertad de pensamiento. Todos los estudiantes sin excepción pueden reclamar sus derechos y exigir que sean protegidos.",
         puntos: ["Toda persona tiene derechos humanos sin importar su raza, sexo, condición social, estado migratorio, creencias, orientación sexual e identidad de género."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Derecho-FINAL.pdf",
         video: "https://youtu.be/rMizWVmnEZA?si=zS3v2AwjC_4AIqLw"
@@ -816,7 +819,7 @@
         color: "#9ed29f",
         icono: "assets/Educacion-FINAL_1 2.png",
         imagen: "assets/DERECHO_ EDUCACION.png",
-        texto: "Todo el mundo merece tener una universidad accesible y barata como la Univertidad De Puerto Rico. A pesar de la gran herramienta que la universidad es para los estudiantes, son muchas las veces que se ha visto la decadencia de la educación al igual que los edificios que se han visto con hongo en los techos en las paredes. El derecho a la Educación también significa poder recibir una Educación digna.",
+        texto: "Todo el mundo merece tener una universidad accesible y barata como la Universidad de Puerto Rico. A pesar de la gran herramienta que la universidad es para los estudiantes, son muchas las veces que se ha visto la decadencia de la educación al igual que los edificios que se han visto con hongo en los techos y en las paredes. El derecho a la Educación también significa poder recibir una Educación digna.",
         puntos: ["Toda persona tiene derecho a la educación.", "La educación debe ser gratuita.", "El acceso a los estudios superiores será igual para todos."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Educacion-FINAL.pdf",
         video: "https://youtu.be/fMN7G4piQV0?si=DhVWoxhDssMz8-j1"
@@ -827,7 +830,7 @@
         color: "#f7e992",
         icono: "assets/Informacion-FINAL_1 1.png",
         imagen: "assets/derecho_ informacion.png",
-        texto: "Vas a trabajar en varias tareas y proyectos con profesores en tu vida como estudiante de la Universidad de Puerto Rico. Surgiran veces donde varios periodicos en línea y revistas donde solo puedes ver esos articulos si haz hecho algún pago ante estas organizaciones. Ádemas, se reconoze que todo estudiante tiene accesso a documentos historicos antiguos.",
+        texto: "Vas a trabajar en varias tareas y proyectos con profesores en tu vida como estudiante de la Universidad de Puerto Rico. Surgirán veces donde varios periódicos en línea y revistas donde solo puedes ver esos artículos si has hecho algún pago ante estas organizaciones. Además, se reconoce que todo estudiante tiene acceso a documentos históricos antiguos.",
         puntos: ["Todas las personas tienen derecho a conocer la información pública que está en manos del Gobierno.", "Toda persona puede pedir acceso a un documento público."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Informacion-FINAL.pdf",
         video: "https://youtu.be/1ZD-S44Y36E?si=v5KcIke0A9F9jvhe"
@@ -838,7 +841,7 @@
         color: "#f17466",
         icono: "assets/Opinion-Politica-FINAL_1 1.png",
         imagen: "assets/derecho_ politica.png",
-        texto: "La participación política del estudiantado ante la Universidad de Puerto Rico es una de gran importancia.Los estudiantes se reunen para dialogar sobre los problemas que afectan la universidad y toman deciones en comunidad.",
+        texto: "La participación política del estudiantado ante la Universidad de Puerto Rico es una de gran importancia. Los estudiantes se reúnen para dialogar sobre los problemas que afectan la universidad y toman decisiones en comunidad.",
         puntos: ["Todas las personas tienen derecho de participar políticamente en sus comunidades.", "Toda persona tiene el derecho de ser parte de las decisiones que afectan sus vidas."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Opinion-Politica-FINAL.pdf",
         video: "https://youtu.be/KL3BpPgW2FY?si=XluVsUuLR7twjlyx"
@@ -850,7 +853,7 @@
         icono: "assets/Acceso-Justicia-FINAL_1 1.png",
         imagen: "assets/derecho_ justicia.png",
         texto: "El acceso a la justicia es indispensable para el desarrollo social, económico y político del País.",
-        puntos: ["Todas las personas tienen el derecho de utilizar herramientas para que se reconozcan y protejan sus demás derechos.", "Todas las personas tiene derecho de recibir representación legal gratuita cuando se enfrenta un proceso criminal."],
+        puntos: ["Todas las personas tienen el derecho de utilizar herramientas para que se reconozcan y protejan sus demás derechos.", "Todas las personas tienen derecho de recibir representación legal gratuita cuando se enfrentan un proceso criminal."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Acceso-Justicia-FINAL.pdf",
         video: "https://youtu.be/YurWptHGE5M?si=EgivyaVfGlaKtKZm"
       },
@@ -860,7 +863,7 @@
         color: "#27bab5",
         icono: "assets/Trabajo-FINAL_1 1.png",
         imagen: "assets/derecho_ trabajo.png",
-        texto: "Cada uno de nosotros vamos a estudiar a universidades para prepararnos profesionalmente para algun trabajo en el futuro. ¿Te imaginas como sería si no pudieras conseguir un trabajo después de todos esos años que pasastes estudiando por discriminación ante tu persona? Para que esto no ocurra en un futuro, es importante saber que hay varias leyes en Puerto Rico que te protegen contra el discrimen por empleo.",
+        texto: "Cada uno de nosotros vamos a estudiar a universidades para prepararnos profesionalmente para algún trabajo en el futuro. ¿Te imaginas cómo sería si no pudieras conseguir un trabajo después de todos esos años que pasaste estudiando por discriminación ante tu persona? Para que esto no ocurra en un futuro, es importante saber que hay varias leyes en Puerto Rico que te protegen contra el discrimen por empleo.",
         puntos: ["Toda persona tiene derecho a seleccionar libremente su trabajo.", "Todas las personas, indistintamente de su edad, raza, género, condición social u otras clasificaciones, tienen derecho a igual paga por igual trabajo."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Trabajo-FINAL.pdf",
         video: "https://youtu.be/p4gJn6G36VM?si=4VWoUSlrs1bOZRtM"
@@ -871,7 +874,7 @@
         color: "#eccdd0",
         icono: "assets/Dignidad-FINAL_1 1.png",
         imagen: "assets/derecho_ dignidad.png",
-        texto: "En las comunidad de la Universidad de Puerto Rico es importante que cada estudiante, profesor, alumno, persona, se traten con respeto. Todos nos debemos comportar fraternalmente los unos con los otros para poder recibirnos con dignidad.",
+        texto: "En la comunidad de la Universidad de Puerto Rico es importante que cada estudiante, profesor, alumno, persona, se traten con respeto. Todos nos debemos comportar fraternalmente los unos con los otros para poder recibirnos con dignidad.",
         puntos: ["Todos los seres humanos nacen libres e iguales en dignidad y derechos."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Dignidad-FINAL.pdf",
         video: "https://youtu.be/yTGCsf9OpmA?si=86Q1OLr2fQRKj3sd"
@@ -1005,7 +1008,7 @@
 
           <article class="face front">
             <div class="story">
-              <img src="${d.imagen}" alt="">
+              <img src="${d.imagen}" alt="" style="--shape: url('${d.imagen}')">
               <p>${d.texto}</p>
             </div>
             <ul class="points">
