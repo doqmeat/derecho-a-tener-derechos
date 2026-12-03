@@ -559,6 +559,11 @@
       height: calc(26 * var(--px));
     }
 
+    .prep-link img {
+      width: calc(24 * var(--px));
+      height: auto;
+    }
+
     .prep-link.is-disabled {
       opacity: .4;
       pointer-events: none;
@@ -763,7 +768,7 @@
     <nav class="nav" id="nav" aria-label="Derechos">
       <div class="nav-columns" id="navColumns"></div>
       <button class="nav-about" id="aboutBtn">
-        <img src="assets/icon-nosotros.png" alt="">
+        <img src="assets/Group 1.png" alt="">
         Sobre Nosotros
       </button>
     </nav>
@@ -802,7 +807,7 @@
         id: "politica",
         titulo: "Derecho a la Participación Política",
         color: "#f17466",
-        icono: "assets/icon-politica.png",
+        icono: "assets/Opinion-Politica-FINAL_1 1.png",
         imagen: "assets/derecho_ politica.png",
         escenario: 1,
         texto: LOREM,
@@ -814,7 +819,7 @@
         id: "dignidad",
         titulo: "Derecho a la Dignidad",
         color: "#eccdd0",
-        icono: "assets/icon-dignidad.png",
+        icono: "assets/Dignidad-FINAL_1 1.png",
         imagen: "assets/derecho_ dignidad.png",
         escenario: 2,
         texto: LOREM,
@@ -826,7 +831,7 @@
         id: "trabajo",
         titulo: "Derecho al Trabajo",
         color: "#27bab5",
-        icono: "assets/icon-trabajo.png",
+        icono: "assets/Trabajo-FINAL_1 1.png",
         imagen: "assets/derecho_ trabajo.png",
         escenario: 3,
         texto: LOREM,
@@ -838,7 +843,7 @@
         id: "informacion",
         titulo: "Derecho a la Información",
         color: "#f7e992",
-        icono: "assets/icon-informacion.png",
+        icono: "assets/Informacion-FINAL_1 1.png",
         imagen: "assets/derecho_ informacion.png",
         escenario: 4,
         texto: LOREM,
@@ -850,7 +855,7 @@
         id: "justicia",
         titulo: "Derecho al Acceso a la Justicia",
         color: "#9bd7d3",
-        icono: "assets/icon-justicia.png",
+        icono: "assets/Acceso-Justicia-FINAL_1 1.png",
         imagen: "assets/derecho_ justicia.png",
         escenario: 5,
         texto: LOREM,
@@ -862,7 +867,7 @@
         id: "derechos",
         titulo: "Derecho a tener Derechos",
         color: "#cc5452",
-        icono: "assets/icon-derechos.png",
+        icono: "assets/background.png",
         imagen: "assets/derecho_ derechos.png",
         escenario: 6,
         texto: LOREM,
@@ -874,7 +879,7 @@
         id: "educacion",
         titulo: "Derecho a la Educación",
         color: "#9ed29f",
-        icono: "assets/icon-educacion.png",
+        icono: "assets/Educacion-FINAL_1 2.png",
         imagen: "assets/DERECHO_ EDUCACION.png",
         escenario: 7,
         texto: LOREM,
@@ -1028,7 +1033,7 @@
                 <div>
                   <div class="prep-links">
                     <a class="prep-link pdf ${d.pdf ? "" : "is-disabled"}" ${pdfAttrs}>
-                      ${ICONS.download}<span>PDF</span>
+                      <img src="assets/Download.png" alt=""><span>PDF</span>
                     </a>
                     <button class="prep-link" data-action="video">
                       <span>Video</span>${ICONS.video}
