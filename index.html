@@ -695,6 +695,10 @@
       text-align: center;
     }
 
+    .previous-question {
+      font-style: italic;
+    }
+
     .results-intro+.results-intro {
       margin-bottom: calc(20 * var(--px));
     }
@@ -1386,10 +1390,9 @@
             <div class="results" hidden>
               <h3 class="results-title">¡Gracias por tu respuesta!</h3>
               <p class="results-intro">Presiona el botón de “like” en las contestaciones de otros participantes que concuerdan con tu opinión.</p>
-              <p class="results-intro">Pregunta previa: ${d.pregunta}</p>
+              <p class="results-intro previous-question">Pregunta previa: ${d.pregunta}</p>
               <ul class="replies"></ul>
               <div class="results-actions">
-                <button type="button" class="pill-btn" data-action="flip">voltear</button>
                 <button type="button" class="pill-btn" data-action="share">${ICONS.share}<span>compartir</span></button>
               </div>
             </div>
