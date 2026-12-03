@@ -37,6 +37,8 @@
       --ink-soft: #5c525b;
       --mint: #91edde;
       --mint-fade: #fbfefd;
+      --purple: #6750a4;
+      --purple-soft: #eaddff;
 
       --font: "Geist Pixel", ui-monospace, "SFMono-Regular", Menlo, monospace;
       --ease-out: cubic-bezier(.2, .8, .2, 1);
@@ -83,6 +85,10 @@
     img {
       display: block;
       max-width: 100%;
+    }
+
+    [hidden] {
+      display: none !important;
     }
 
     /* Contenedor principal: una columna tipo teléfono */
@@ -411,8 +417,10 @@
 
     .card-inner {
       display: grid;
+      align-items: start;
+      height: var(--card-h, auto);
       transform-style: preserve-3d;
-      transition: transform .75s var(--ease-out);
+      transition: transform .75s var(--ease-out), height .5s var(--ease-out);
     }
 
     .card.is-flipped .card-inner {
@@ -435,6 +443,17 @@
     .card.is-flipped .face.front,
     .card:not(.is-flipped) .face.back {
       pointer-events: none;
+    }
+
+    /* La cara de espaldas se oculta a mitad del giro, así nada
+       (botones, flechas) se ve al revés a través de la otra cara. */
+    .face {
+      transition: visibility 0s linear .3s;
+    }
+
+    .card.is-flipped .face.front,
+    .card:not(.is-flipped) .face.back {
+      visibility: hidden;
     }
 
 
@@ -476,7 +495,7 @@
     }
 
     .defend-btn,
-    .back-btn {
+    .submit-btn {
       display: block;
       margin: calc(22 * var(--px)) auto 0;
       padding: calc(10 * var(--px)) calc(16 * var(--px));
@@ -489,7 +508,7 @@
     }
 
     .defend-btn:active,
-    .back-btn:active {
+    .submit-btn:active {
       transform: translate(calc(3 * var(--px)), calc(4 * var(--px)));
       box-shadow: 0 0 0 #9b9b9b;
     }
@@ -574,12 +593,225 @@
       margin-left: calc(20 * var(--px));
     }
 
-    /* --- Parte de atrás (placeholder hasta tener el diseño) --- */
-    .back-title {
-      margin: 0 0 calc(14 * var(--px));
-      font-weight: 400;
-      font-size: calc(18 * var(--px));
+    /* --- Parte de atrás: pregunta y respuesta --- */
+    .face.back {
+      display: flex;
+      flex-direction: column;
+      padding: calc(43 * var(--px)) calc(37 * var(--px)) calc(30 * var(--px));
+    }
+
+    /* El formulario ocupa todo el alto de la cara; el cuadro de texto
+       crece para llenar el espacio que sobre. */
+    .answer-form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .question {
+      font-size: calc(15 * var(--px));
+      line-height: 1.45;
+    }
+
+    .answer {
+      display: block;
+      width: calc(100% - 12 * var(--px));
+      flex: 1 0 auto;
+      min-height: calc(219 * var(--px));
+      margin: calc(29 * var(--px)) auto 0;
+      padding: calc(18 * var(--px)) calc(22 * var(--px));
+      background: #f4f4f4;
+      border: 1px solid #9a9a9a;
+      border-radius: calc(20 * var(--px));
+      font-family: var(--font);
+      font-variation-settings: "ELSH" 0;
+      font-size: max(16px, calc(14 * var(--px)));
+      /* 16px evita el zoom en iPhone */
+      line-height: 1.45;
+      color: var(--ink);
+      resize: none;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .answer::placeholder {
+      color: #9a9a9a;
+    }
+
+    .answer:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent);
+    }
+
+    .answer.is-empty {
+      animation: shake .4s;
+    }
+
+    @keyframes shake {
+
+      20%,
+      60% {
+        transform: translateX(-6px);
+      }
+
+      40%,
+      80% {
+        transform: translateX(6px);
+      }
+    }
+
+    /* --- Contestaciones de otros (después de someter) --- */
+    .results {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      animation: fade-in .45s var(--ease-out);
+    }
+
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .results-title {
+      margin: calc(-6 * var(--px)) 0 calc(10 * var(--px));
       text-align: center;
+      font-weight: 400;
+      font-size: calc(19 * var(--px));
+    }
+
+    .results-intro {
+      margin: 0 0 calc(18 * var(--px));
+      font-size: calc(11 * var(--px));
+      line-height: 1.5;
+    }
+
+    .replies {
+      list-style: none;
+      margin: 0 calc(-14 * var(--px));
+      padding: 0;
+    }
+
+    .reply {
+      display: flex;
+      align-items: center;
+      gap: calc(16 * var(--px));
+      padding: calc(10 * var(--px)) 0;
+      cursor: pointer;
+    }
+
+    .replies li+li {
+      margin-top: calc(12 * var(--px));
+    }
+
+    .reply p {
+      flex: 1;
+      margin: 0;
+      font-size: calc(12.5 * var(--px));
+      line-height: 1.4;
+      text-align: right;
+    }
+
+    /* Filas alternadas: texto a la izquierda, cuadrito a la derecha */
+    .replies li:nth-child(even) .reply {
+      flex-direction: row-reverse;
+    }
+
+    .replies li:nth-child(even) .reply p {
+      text-align: left;
+    }
+
+    .agree {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: none;
+      width: calc(19 * var(--px));
+      height: calc(19 * var(--px));
+      margin: 0;
+      border: 2px solid var(--purple);
+      border-radius: calc(4 * var(--px));
+      background: var(--white) center / 75% no-repeat;
+      cursor: pointer;
+      transition: background-color .15s, transform .15s;
+    }
+
+    .agree:checked {
+      background-color: var(--purple);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3L13 4.5' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
+
+    .agree:active {
+      transform: scale(.88);
+    }
+
+    .agree:focus-visible {
+      outline: 2px solid var(--purple);
+      outline-offset: 2px;
+    }
+
+    .avatar {
+      flex: none;
+      width: calc(40 * var(--px));
+      height: calc(40 * var(--px));
+      border-radius: 50%;
+      overflow: hidden;
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .avatar img,
+    .avatar svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .results-actions {
+      display: flex;
+      justify-content: center;
+      gap: calc(24 * var(--px));
+      margin: auto calc(-14 * var(--px)) 0;
+      /* botones al fondo de la tarjeta */
+      padding-top: calc(24 * var(--px));
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: calc(10 * var(--px));
+      width: calc(130 * var(--px));
+      padding: calc(11 * var(--px)) calc(10 * var(--px));
+      background: var(--accent);
+      color: var(--on-accent);
+      border-radius: calc(13 * var(--px));
+      font-size: calc(13.5 * var(--px));
+      box-shadow: calc(3 * var(--px)) calc(4 * var(--px)) 0 #9b9b9b;
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .pill-btn:active {
+      transform: translate(calc(3 * var(--px)), calc(4 * var(--px)));
+      box-shadow: 0 0 0 #9b9b9b;
+    }
+
+    .pill-btn svg {
+      width: calc(20 * var(--px));
+      height: calc(20 * var(--px));
+    }
+
+    .submit-btn {
+      width: calc(197 * var(--px));
+      margin-top: calc(21 * var(--px));
+      padding: calc(11 * var(--px)) calc(12 * var(--px));
+      border-radius: calc(13 * var(--px));
     }
 
     .back-body p+p {
@@ -800,6 +1032,8 @@
        - imagen:  la imagen de la sección y del collage
        - pdf:     enlace al PDF (deja "" si aún no existe)
        - video:   enlace de YouTube (watch, youtu.be o shorts)
+       - pregunta: la pregunta de la parte de atrás de la tarjeta
+       - respuestas: contestaciones de otros; se muestran 3 al azar
        ========================================================= */
     const LOREM = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea.";
 
@@ -813,7 +1047,15 @@
         texto: "La universidad será un centro formativo donde tendrás el derecho a la libertad de pensamiento. Todos los estudiantes sin excepción pueden reclamar sus derechos y exigir que sean protegidos.",
         puntos: ["Toda persona tiene derechos humanos sin importar su raza, sexo, condición social, estado migratorio, creencias, orientación sexual e identidad de género."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Derecho-FINAL.pdf",
-        video: "https://youtu.be/rMizWVmnEZA?si=zS3v2AwjC_4AIqLw"
+        video: "https://youtu.be/rMizWVmnEZA?si=zS3v2AwjC_4AIqLw",
+        pregunta: "¿Crees que el derecho a tener derechos es igual para todo el mundo? ¿Por qué sí o por qué no?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       },
       {
         id: "educacion",
@@ -824,7 +1066,15 @@
         texto: "Todo el mundo merece tener una universidad accesible y barata como la Universidad de Puerto Rico. A pesar de la gran herramienta que la universidad es para los estudiantes, son muchas las veces que se ha visto la decadencia de la educación al igual que los edificios que se han visto con hongo en los techos y en las paredes. El derecho a la Educación también significa poder recibir una Educación digna.",
         puntos: ["Toda persona tiene derecho a la educación.", "La educación debe ser gratuita.", "El acceso a los estudios superiores será igual para todos."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Educacion-FINAL.pdf",
-        video: "https://youtu.be/fMN7G4piQV0?si=DhVWoxhDssMz8-j1"
+        video: "https://youtu.be/fMN7G4piQV0?si=DhVWoxhDssMz8-j1",
+        pregunta: "¿Crees que las escuelas en Puerto Rico proveen una educación plena? ¿Por qué sí o por qué no?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       },
       {
         id: "informacion",
@@ -835,7 +1085,15 @@
         texto: "Vas a trabajar en varias tareas y proyectos con profesores en tu vida como estudiante de la Universidad de Puerto Rico. Surgirán veces donde varios periódicos en línea y revistas donde solo puedes ver esos artículos si has hecho algún pago ante estas organizaciones. Además, se reconoce que todo estudiante tiene acceso a documentos históricos antiguos.",
         puntos: ["Todas las personas tienen derecho a conocer la información pública que está en manos del Gobierno.", "Toda persona puede pedir acceso a un documento público."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Informacion-FINAL.pdf",
-        video: "https://youtu.be/1ZD-S44Y36E?si=v5KcIke0A9F9jvhe"
+        video: "https://youtu.be/1ZD-S44Y36E?si=v5KcIke0A9F9jvhe",
+        pregunta: "¿Cómo el derecho de acceso a la información se relaciona con otros derechos?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       },
       {
         id: "politica",
@@ -846,7 +1104,15 @@
         texto: "La participación política del estudiantado ante la Universidad de Puerto Rico es una de gran importancia. Los estudiantes se reúnen para dialogar sobre los problemas que afectan la universidad y toman decisiones en comunidad.",
         puntos: ["Todas las personas tienen derecho de participar políticamente en sus comunidades.", "Toda persona tiene el derecho de ser parte de las decisiones que afectan sus vidas."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Opinion-Politica-FINAL.pdf",
-        video: "https://youtu.be/KL3BpPgW2FY?si=XluVsUuLR7twjlyx"
+        video: "https://youtu.be/KL3BpPgW2FY?si=XluVsUuLR7twjlyx",
+        pregunta: "¿Qué elementos crees que motivan a una comunidad a participar políticamente? ¿Qué factores hacen a algunas personas no querer participar?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       },
       {
         id: "justicia",
@@ -857,7 +1123,15 @@
         texto: "El acceso a la justicia es indispensable para el desarrollo social, económico y político del País.",
         puntos: ["Todas las personas tienen el derecho de utilizar herramientas para que se reconozcan y protejan sus demás derechos.", "Todas las personas tienen derecho de recibir representación legal gratuita cuando se enfrentan un proceso criminal."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Acceso-Justicia-FINAL.pdf",
-        video: "https://youtu.be/YurWptHGE5M?si=EgivyaVfGlaKtKZm"
+        video: "https://youtu.be/YurWptHGE5M?si=EgivyaVfGlaKtKZm",
+        pregunta: "¿Cómo crees que la Justicia se pueda aplicar en el contexto de una universidad?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       },
       {
         id: "trabajo",
@@ -868,7 +1142,15 @@
         texto: "Cada uno de nosotros vamos a estudiar a universidades para prepararnos profesionalmente para algún trabajo en el futuro. ¿Te imaginas cómo sería si no pudieras conseguir un trabajo después de todos esos años que pasaste estudiando por discriminación ante tu persona? Para que esto no ocurra en un futuro, es importante saber que hay varias leyes en Puerto Rico que te protegen contra el discrimen por empleo.",
         puntos: ["Toda persona tiene derecho a seleccionar libremente su trabajo.", "Todas las personas, indistintamente de su edad, raza, género, condición social u otras clasificaciones, tienen derecho a igual paga por igual trabajo."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Trabajo-FINAL.pdf",
-        video: "https://youtu.be/p4gJn6G36VM?si=4VWoUSlrs1bOZRtM"
+        video: "https://youtu.be/p4gJn6G36VM?si=4VWoUSlrs1bOZRtM",
+        pregunta: "¿Crees que la educación que se ofrece en las escuelas afecta el derecho al trabajo de las personas? ¿Por qué?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       },
       {
         id: "dignidad",
@@ -879,9 +1161,29 @@
         texto: "En la comunidad de la Universidad de Puerto Rico es importante que cada estudiante, profesor, alumno, persona, se traten con respeto. Todos nos debemos comportar fraternalmente los unos con los otros para poder recibirnos con dignidad.",
         puntos: ["Todos los seres humanos nacen libres e iguales en dignidad y derechos."],
         pdf: "https://espaciosabiertos.org/wp-content/uploads/Dignidad-FINAL.pdf",
-        video: "https://youtu.be/yTGCsf9OpmA?si=86Q1OLr2fQRKj3sd"
+        video: "https://youtu.be/yTGCsf9OpmA?si=86Q1OLr2fQRKj3sd",
+        pregunta: "¿Puedes dar ejemplos específicos de atentados contra la dignidad humana?",
+        respuestas: [
+          "Respuesta de ejemplo 1. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 2. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 3. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 4. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do.",
+          "Respuesta de ejemplo 5. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do."
+        ]
       }
     ];
+
+    /* Iconos de usuario para las contestaciones; se escoge uno al azar
+       para cada una. Ejemplo: ["assets/usuario-1.png", "assets/usuario-2.png"]
+       Si la lista está vacía se usa un icono genérico. */
+    const AVATARES = [];
+
+    /* Enlace del sitio. "compartir" copia SITE_URL?derecho=<id> */
+    const SITE_URL = "https://derecho-a-tener-derechos-desteny.streamlit.app/";
+
+    /* Sección con la que abre la página. app.py la llena con el
+       ?derecho=... del enlace; no hace falta editarla. */
+    const START_DERECHO = null;
 
     /* Posición de cada imagen en el collage, en píxeles del diseño de Figma (424px de ancho). */
     const COLLAGE = [
@@ -900,6 +1202,8 @@
     const ICONS = {
       prev: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5"/><path d="M34 24H14M22 15l-9 9 9 9"/></svg>',
       next: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="21.5"/><path d="M14 24h20M26 15l9 9-9 9"/></svg>',
+      share: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3.2" fill="currentColor"/><circle cx="6" cy="12" r="3.2" fill="currentColor"/><circle cx="18" cy="19" r="3.2" fill="currentColor"/><path d="M8.6 10.6l6.8-4M8.6 13.4l6.8 4" stroke="currentColor" stroke-width="2"/></svg>',
+      user: '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="5.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M9.5 31c1.5-5 5.6-8 10.5-8s9 3 10.5 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
       triangle: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13L14.5 8z" fill="currentColor"/></svg>',
       download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M10.5 2h3v9.2l3.4-3.4 2.1 2.1L12 16.9 5 9.9l2.1-2.1 3.4 3.4zM3 15h3v4h12v-4h3v7H3z"/></svg>',
       video: '<svg viewBox="0 0 28 24" aria-hidden="true"><rect x="1.5" y="2.5" width="25" height="19" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M11 7.5v9l7.5-4.5z" fill="currentColor"/></svg>'
@@ -1037,14 +1341,23 @@
             </div>
           </article>
 
-          <!-- PARTE DE ATRÁS: placeholder hasta tener el diseño -->
+          <!-- PARTE DE ATRÁS: la respuesta no se guarda en ningún lugar -->
           <article class="face back">
-            <h3 class="back-title">¿Sabes cómo defenderte?</h3>
-            <div class="back-body">
-              <p>${LOREM}</p>
-              <p>${LOREM}</p>
+            <form class="answer-form">
+              <label class="question" for="answer">${d.pregunta}</label>
+              <textarea class="answer" id="answer" placeholder="Escribe aquí tu contestación…"></textarea>
+              <button type="submit" class="submit-btn">Someter</button>
+            </form>
+
+            <div class="results" hidden>
+              <h3 class="results-title">¡Gracias!</h3>
+              <p class="results-intro">Mira las contestaciones de otros… Marca los cuadritos de las contestaciones con las cuales estás de acuerdo.</p>
+              <ul class="replies"></ul>
+              <div class="results-actions">
+                <button type="button" class="pill-btn" data-action="flip">voltear</button>
+                <button type="button" class="pill-btn" data-action="share">${ICONS.share}<span>compartir</span></button>
+              </div>
             </div>
-            <button class="back-btn" data-action="flip">Volver al escenario</button>
           </article>
 
         </div>
@@ -1069,6 +1382,8 @@
       sectionEl.style.setProperty("--arrow-color", isLight(d.color) ? "var(--ink-soft)" : "#fff");
       sectionEl.innerHTML = sectionTemplate(d);
       sectionEl.scrollTop = 0;
+      cardObserver.disconnect();
+      sectionEl.querySelectorAll(".face").forEach((f) => cardObserver.observe(f));
 
       if (alreadyOpen && direction) {
         sectionEl.querySelector(".section-inner").classList.add(direction > 0 ? "slide-next" : "slide-prev");
@@ -1114,17 +1429,116 @@
       setAccent(null);
     }
 
+    /* La tarjeta toma la altura de la cara que se ve, así el frente
+       no queda con espacio vacío cuando la parte de atrás es más alta. */
+    function fitCard() {
+      const card = sectionEl.querySelector(".card");
+      if (!card || !card.querySelector(".face.back")) return;
+      const front = card.querySelector(".face.front");
+      const back = card.querySelector(".face.back");
+      back.style.minHeight = front.offsetHeight + "px";   // atrás nunca es más corta que el frente
+      const face = card.classList.contains("is-flipped") ? back : front;
+      card.querySelector(".card-inner").style.setProperty("--card-h", face.offsetHeight + "px");
+    }
+
+    const cardObserver = new ResizeObserver(fitCard);
+
+    function flipCard(toFront) {
+      const card = sectionEl.querySelector(".card");
+      card.classList.toggle("is-flipped", toFront ? false : undefined);
+      fitCard();
+      card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (card.classList.contains("is-flipped")) {
+        const answer = card.querySelector(".answer");
+        setTimeout(() => { if (!answer.closest("[hidden]")) answer.focus({ preventScroll: true }); }, 750);
+      } else {
+        setTimeout(resetBack, 750);   // cuando termina el giro
+      }
+    }
+
+    /* Baraja una copia de la lista y devuelve los primeros n */
+    function pickRandom(list, n) {
+      const copy = list.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy.slice(0, n);
+    }
+
+    function avatarHTML() {
+      if (!AVATARES.length) return ICONS.user;
+      return `<img src="${AVATARES[Math.floor(Math.random() * AVATARES.length)]}" alt="">`;
+    }
+
+    /* Someter: la respuesta no se guarda. Se muestran 3 contestaciones de otros. */
+
+    sectionEl.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const form = e.target;
+      const answer = form.querySelector(".answer");
+      if (!answer.value.trim()) {
+        answer.classList.remove("is-empty");
+        void answer.offsetWidth;            // reinicia la animación
+        answer.classList.add("is-empty");
+        answer.focus();
+        return;
+      }
+      answer.blur();
+
+      const d = DERECHOS[state.current];
+      const results = form.nextElementSibling;
+      results.querySelector(".replies").innerHTML = pickRandom(d.respuestas, 3).map((r) => `
+        <li><label class="reply">
+          <input type="checkbox" class="agree" aria-label="Estoy de acuerdo">
+          <span class="avatar">${avatarHTML()}</span>
+          <p>${r}</p>
+        </label></li>`).join("");
+      form.hidden = true;
+      results.hidden = false;
+    });
+
+    /* Después de voltear, la parte de atrás vuelve a mostrar la pregunta */
+    function resetBack() {
+      const form = sectionEl.querySelector(".answer-form");
+      if (!form) return;
+      form.reset();
+      form.hidden = false;
+      form.nextElementSibling.hidden = true;
+    }
+
+    /* compartir: copia el enlace directo a esta sección */
+    async function copyLink(btn) {
+      const link = `${SITE_URL}?derecho=${DERECHOS[state.current].id}`;
+      let copied = false;
+      try {
+        await navigator.clipboard.writeText(link);
+        copied = true;
+      } catch (err) {
+        // Respaldo para navegadores que no permiten el portapapeles
+        const ta = document.createElement("textarea");
+        ta.value = link;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, link.length);
+        try { copied = document.execCommand("copy"); } catch (e2) { }
+        ta.remove();
+      }
+      const label = btn.querySelector("span");
+      label.textContent = copied ? "¡copiado!" : "no se pudo";
+      setTimeout(() => { label.textContent = "compartir"; }, 1600);
+    }
+
     /* Clicks dentro de la sección (delegación) */
     sectionEl.addEventListener("click", (e) => {
       const el = e.target.closest("[data-action]");
       if (!el) return;
       const action = el.dataset.action;
 
-      if (action === "flip") {
-        const card = sectionEl.querySelector(".card");
-        card.classList.toggle("is-flipped");
-        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
-      }
+      if (action === "flip") flipCard();
+      if (action === "share") copyLink(el);
       if (action === "prep") {
         const panel = sectionEl.querySelector(".prep-panel");
         const open = panel.classList.toggle("is-open");
@@ -1174,6 +1588,14 @@
 
     buildCollage();
     buildNav();
+
+    /* Abrir la sección del enlace (?derecho=...), si hay una */
+    (function openFromLink() {
+      let id = START_DERECHO;
+      try { id = id || new URLSearchParams(location.search).get("derecho"); } catch (err) { }
+      const index = DERECHOS.findIndex((d) => d.id === id);
+      if (index !== -1) openSection(index);
+    })();
   </script>
 </body>
 
